@@ -43,9 +43,9 @@ img { display: block; max-width: 100%; }
   backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 rgba(10, 27, 49, .09);
 }
-.topbar-inner { min-height: var(--topbar); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.topbar-inner { width: calc(100% - 120px); min-height: var(--topbar); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 17px; flex: 0 0 auto; white-space: nowrap; }
-.brand img { height: 34px; width: auto; }
+.brand img { height: 36px; width: auto; }
 .brand-name { border-left: 1px solid #d1dbe5; padding-left: 17px; font-size: 23px; font-weight: 800; letter-spacing: -.04em; line-height: 1.28; }
 .site-nav { display: flex; align-items: center; gap: clamp(18px, 2.7vw, 46px); white-space: nowrap; font-size: 14px; font-weight: 600; }
 .site-nav a:hover, .footer a:hover { color: var(--blue-action); }
@@ -166,7 +166,6 @@ body:has(dialog[open]) { overflow: hidden; }
 #contact-form .feedback { margin-top: 2px; }
 
 @media (max-width: 980px) {
-  :root { --topbar: 66px; }
   .menu-toggle { display: grid; place-content: center; gap: 4px; color: var(--ink); background: transparent; border: 0; width: 44px; height: 44px; }
   .menu-toggle span { display: block; width: 20px; height: 2px; background: currentColor; }
   .site-nav { display: none; position: absolute; inset: 100% 0 auto; padding: 12px var(--gutter) 19px; background: #fff; border-bottom: 1px solid var(--line); }
@@ -180,7 +179,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .hero h1 { font-size: clamp(39px, 9.7vw, 58px); }
   .hero-copy { margin-block: 17px 22px; }
   .hero-copy br { display: none; }
-  .brand img { height: 28px; }
   .brand-name { font-size: 19px; }
   .brand { gap: 12px; }
   .brand-name { padding-left: 12px; }
@@ -199,10 +197,20 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 480px) {
   .topbar-inner { width: calc(100% - 32px); gap: 6px; }
   .brand { gap: 10px; }
-  .brand img { width: clamp(136px, 100vw - 170px, 200px); height: auto; }
   .brand-name { padding-left: 10px; font-size: clamp(16px, 4.7vw, 19px); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+@media (max-width: 768px) {
+  .topbar-inner { width: calc(100% - 40px); }
+}
+@media (max-width: 767px) {
+  :root { --topbar: 64px; }
+  .topbar-inner { width: calc(100% - 32px); }
+  .brand img { width: clamp(120px, 36vw, 160px); height: auto; }
+}
+
+@media (width: 768px) { :root { --topbar: 84px; } }

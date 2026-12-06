@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from "react";
-import { SITE_LOGO_ALT, SITE_LOGO_SRC } from "../../../shared/site-brand";
+import { SITE_LOGO_ALT } from "../../../shared/site-brand";
 import { scrollToSection } from "../lib/navigation";
 import { useNavigate } from "react-router-dom";
 
@@ -28,7 +28,7 @@ export function TopBar() {
   return (
     <header className="sports-topbar">
       <div className="topbar-inner">
-        <a className="sports-brand" href="/" aria-label="返回大川激流首页"><img src={SITE_LOGO_SRC} alt={SITE_LOGO_ALT} /><span>智能体育</span></a>
+        <a className="sports-brand" href="/" aria-label="返回大川激流首页"><img src="/fig/logo-cn.webp" alt={SITE_LOGO_ALT} /><span>智能体育</span></a>
         <button id="sports-menu-toggle" className="sports-menu-toggle" aria-expanded={open} aria-controls="sports-navigation" aria-label={open ? "关闭菜单" : "打开菜单"} onClick={() => setOpen(!open)}><span aria-hidden="true">{open ? "×" : "☰"}</span></button>
         <nav id="sports-navigation" aria-label="智能体育导航" className={open ? "sports-nav is-open" : "sports-nav"}>
           {NAV_LINKS.map(link => <button key={link.id} onClick={() => goToSection(link.id)}>{link.label}</button>)}
