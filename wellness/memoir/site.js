@@ -148,7 +148,7 @@ contactForm.addEventListener('submit', (event) => {
     message.reportValidity();
     return;
   }
-  const subject = encodeURIComponent(`康养赋能｜回忆录咨询｜${plan.value}`);
+  const subject = encodeURIComponent(`康养赋能｜家庭服务咨询｜${plan.value}`);
   const body = encodeURIComponent(`意向服务：${plan.value}\n\n${note}`);
   window.location.href = `mailto:dylanzhang@veloxisai.com?subject=${subject}&body=${body}`;
 });

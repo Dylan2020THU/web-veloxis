@@ -224,3 +224,38 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (width: 768px) { :root { --topbar: 84px; } }
+
+/* Service plans and sample chapters */
+.service-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 32px; }
+.service-links a { color: var(--blue-action); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.service-group + .service-group { margin-top: clamp(46px, 7vw, 96px); }
+.package > .delivery { flex: 1; border-top: 1px solid var(--line); padding-top: 13px; }
+.delivery strong { color: var(--ink); }
+.package .price { font-size: clamp(23px, 2.5vw, 33px); min-height: 0; }
+.package-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.package-actions .button { min-height: 42px; padding: 8px 14px; }
+.sample-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-bottom: 24px; }
+.sample-list ul { list-style: none; margin: 9px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.sample-list li { border-bottom: 1px solid var(--line); }
+.sample-list a { display: grid; gap: 4px; padding: 10px 0; color: var(--blue-action); }
+.sample-list a:hover strong { text-decoration: underline; }
+.sample-list a span { color: var(--muted); font-size: 14px; }
+.sample-article { width: min(100% - var(--gutter) * 2, 820px); padding-block: clamp(32px, 6vw, 70px); }
+.sample-back { display: inline-block; margin-bottom: 24px; }
+.sample-header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 26px; }
+.sample-header h1 { font-size: clamp(32px, 5.5vw, 60px); line-height: 1.2; margin: 12px 0; }
+.sample-header > p:last-child { color: var(--muted); font-size: clamp(16px, 2vw, 20px); }
+.sample-body > * + * { margin-top: 14px; }
+.sample-body h2 { font-size: clamp(23px, 3vw, 32px); }
+.sample-body h3 { font-size: 19px; }
+.sample-body .sample-category { margin-top: 35px; }
+.sample-body .sample-meta, .sample-body .sample-citation { font-size: 14px; }
+.sample-body blockquote { margin-inline: 0; padding: 4px 14px; border-left: 2px solid var(--blue); }
+.sample-table { overflow-x: auto; }
+.sample-table table { border-collapse: collapse; width: 100%; min-width: 450px; font-size: 14px; }
+.sample-table th, .sample-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.sample-table th { background: var(--ice); }
+.sample-actions { margin-top: 32px; }
+@media (max-width: 680px) {
+  .sample-list { grid-template-columns: 1fr; }
+}
